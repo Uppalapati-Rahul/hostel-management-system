@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            text-align: center;
+            background-color: #6a1b9a;
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #d1c4e9;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .container h2 {
+            font-size: 2rem;
+            color: #2e2e2e;
+            margin-bottom: 20px;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        input:focus {
+            border-color: #8e24aa;
+            outline: none;
+        }
+        
+        button {
+            background-color: #8e24aa;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background-color: #6a1b9a;
+            transform: translateY(-3px);
+        }
+
+        #qrCode {
+            margin-top: 20px;
+            border: 5px solid #8e24aa;
+            border-radius: 10px;
+            padding: 10px;
+            background: #ffffff;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script>
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param) || '';
+        }
+        
+        function generateQRCode() {
+            const amount = document.getElementById('amount').value.trim();
+
+            if (!amount) {
+                alert('Please enter the amount.');
+                return;
+            }
+            
+            const upiURL = `upi://pay?am=${amount}`;
+            const qr = new QRious({
+                element: document.getElementById('qrCode'),
+                value: upiURL,
+                size: 200
+            });
+        }
+        
+        window.onload = function() {
+            document.getElementById('regNo').value = getQueryParam('regNo');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>UPI Payment</h1>
+    </header>
+    <nav>
+        <a href="hm.html">Home</a>
+        <a href="admission.html">Admission</a>
+        <a href="room-allotment.html">Room Allotment</a>
+        <a href="fee-details.html">Fee Details</a>
+        <a href="fee-payment.html">Fee Payment</a>
+    </nav>
+    <div class="container">
+        <h2>UPI Payment</h2>
+        <form id="upiForm">
+            <div class="form-group">
+                <label for="regNo">Registration Number</label>
+                <input type="text" id="regNo" name="regNo" readonly>
+            </div>
+            <div class="form-group">
+                <label for="amount">Enter Amount</label>
+                <input type="number" id="amount" name="amount" required>
+            </div>
+            <button type="button" onclick="generateQRCode()">Generate QR Code</button>
+        </form>
+        <canvas id="qrCode"></canvas>
+    </div>
+</body>
+</html>

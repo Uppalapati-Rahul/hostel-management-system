@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Allotment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            align-items: center;
+            padding: 30px;
+            max-width: 500px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease-in-out;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        label {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #8e24aa;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Room Allotment</h1>
+    </header>
+    <div class="container">
+        <h1>Select Hostel</h1>
+        <select id="hostelType">
+            <option value="">Select Hostel</option>
+            <option value="boys">Boys Hostel</option>
+            <option value="girls">Girls Hostel</option>
+        </select>
+    </div>
+    <div class="container" id="formContainer" style="display:none;">
+        <h1>Fill Room Allotment Details</h1>
+        <form id="roomAllotmentForm">
+            <label for="reg-no">Registration Number:</label>
+            <input type="text" id="reg-no" name="reg-no" required>
+
+            <label for="phone-no">Phone Number:</label>
+            <input type="text" id="phone-no" name="phone-no" required>
+
+            <label for="year">Year:</label>
+            <select id="year" name="year" required>
+                <option value="">Select Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+
+            <label for="department">Department:</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="ME">ME</option>
+                <option value="CE">CE</option>
+            </select>
+
+            <label for="block">Block:</label>
+            <select id="block" name="block" required></select>
+
+            <label for="room-type">Room Type:</label>
+            <select id="room-type" name="room-type" required>
+                <option value="">Select Room Type</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("hostelType").addEventListener("change", function() {
+            let formContainer = document.getElementById("formContainer");
+            let blockSelect = document.getElementById("block");
+            formContainer.style.display = this.value ? "block" : "none";
+            blockSelect.innerHTML = "";
+            if (this.value === "boys") {
+                blockSelect.innerHTML += `<option value="Main Block">Main Block</option>
+                                         <option value="Stanza">Stanza</option>`;
+            } else if (this.value === "girls") {
+                blockSelect.innerHTML += `<option value="Delight">Delight</option>`;
+            }
+        });
+
+        document.getElementById("roomAllotmentForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            
+            const formData = {
+                hostelType: document.getElementById("hostelType").value,
+                regNo: document.getElementById("reg-no").value.trim(),
+                phoneNo: document.getElementById("phone-no").value.trim(),
+                year: document.getElementById("year").value,
+                department: document.getElementById("department").value,
+                block: document.getElementById("block").value,
+                roomType: document.getElementById("room-type").value
+            };
+
+            try {
+                const response = await fetch("http://localhost:5000/api/room", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+            alert(data.message); // Show success message
+            window.location.href = data.redirect; // Redirect to fee-details.html
+        } else {
+            alert("Error: " + data.message); // Show error message
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("An error occurred. Please try again.");
+    }
+        });
+    </script>
+</body>
+</html>

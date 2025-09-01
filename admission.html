@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission</title>
+    <script src="https://kit.fontawesome.com/YOUR-KIT-ID.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .input-container {
+            display: flex;
+            align-items: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .input-container i {
+            color: #8e24aa;
+            margin-right: 10px;
+        }
+        .input-container input {
+            border: none;
+            outline: none;
+            flex: 1;
+        }
+        button {
+            background-color: #8e24aa;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #6a1b9a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fill Admission Details</h1>
+        <form id="admission-form">
+            <label>Registration Number:</label>
+            <div class="input-container">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="reg-no" name="reg-no" placeholder="Enter registration number" required>
+            </div>
+
+            <label>Name:</label>
+            <div class="input-container">
+                <i class="fas fa-user"></i>
+                <input type="text" id="name" name="name" placeholder="Enter name" required>
+            </div>
+
+            <label>Gmail:</label>
+            <div class="input-container">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="gmail" name="gmail" placeholder="Enter Gmail" required>
+            </div>
+
+            <label>Mother's Name:</label>
+            <div class="input-container">
+                <i class="fas fa-female"></i>
+                <input type="text" id="mother-name" name="mother-name" placeholder="Enter mother's name" required>
+            </div>
+
+            <label>Father's Name:</label>
+            <div class="input-container">
+                <i class="fas fa-male"></i>
+                <input type="text" id="father-name" name="father-name" placeholder="Enter father's name" required>
+            </div>
+
+            <label>Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("admission-form").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const regNo = document.getElementById("reg-no").value.trim();
+            const name = document.getElementById("name").value.trim();
+            const gmail = document.getElementById("gmail").value.trim();
+            const motherName = document.getElementById("mother-name").value.trim();
+            const fatherName = document.getElementById("father-name").value.trim();
+            const gender = document.getElementById("gender").value;
+
+            const regNoPattern = /^[A-Z0-9]{6,10}$/;
+            if (!regNoPattern.test(regNo)) {
+                alert("Invalid Registration Number! Use A-Z and numbers (6-10 chars).");
+                return;
+            }
+            const admissionData = { regNo, name, gmail, motherName, fatherName, gender };
+            try {
+        const response = await fetch("/api/admission", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(admissionData)
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            alert(data.message);
+            window.location.href = data.redirect;
+        } else {
+            alert(data.message);
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Error submitting form. Try again.");
+    }
+        });
+    </script>
+</body>
+</html>

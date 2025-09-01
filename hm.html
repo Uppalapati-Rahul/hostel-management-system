@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <script src="https://kit.fontawesome.com/YOUR-KIT-ID.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fc;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header img {
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 5%;
+            max-width: 150px;
+            height: auto;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .container h1 {
+            color: #2e2e2e;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .options a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 28px;
+            text-decoration: none;
+            background-color: #8e24aa;
+            color: white;
+            border-radius: 10px;
+            width: 220px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .options a i {
+            margin-right: 10px;
+        }
+
+        .options a:hover {
+            background-color: #6a1b9a;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="VIGNAN.jpeg" alt="Vignan Logo">
+        <h1>Welcome to Vignan Hostel Management System</h1>
+        <nav>
+            <a href="hm.html">Home</a>
+            <a href="admission.html">Admission</a>
+            <a href="room-allotment.html">Room Allotment</a>
+            <a href="fee-details.html">Fee Details</a>
+            <a href="fee-payment.html">Fee Payment</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Manage Your Hostel Needs Easily</h1>
+        <div class="options">
+            <a href="admission.html"><i class="fas fa-user-plus"></i> Admission</a>
+            <a href="room-allotment.html"><i class="fas fa-bed"></i> Room Allotment</a>
+            <a href="fee-details.html"><i class="fas fa-file-invoice"></i> Fee Details</a>
+            <a href="fee-payment.html"><i class="fas fa-credit-card"></i> Fee Payment</a>
+        </div>
+    </div>
+    <footer>
+        <p>Contact Us</p>
+        <p>Email: hostel@vignan.ac.in | Phone: +91-1234567890</p>
+        <p>&copy; 2025 Vignan Hostel Management System</p>
+    </footer>
+</body>
+</html>
